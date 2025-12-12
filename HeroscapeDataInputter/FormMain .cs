@@ -1,5 +1,6 @@
 using Microsoft.VisualBasic.ApplicationServices;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Windows.Forms.VisualStyles;
@@ -11,6 +12,7 @@ namespace HeroscapeDataInputter
     {
         public class Set
         {
+            //Information about the set a figure was released in
             public string name { get; set; }
             public string date { get; set; }
             public string type { get; set; }
@@ -19,6 +21,7 @@ namespace HeroscapeDataInputter
         }
         public class Card
         {
+            //Stores all information about a unit's card
             public int id { get; set; }
             public string name { get; set; }
             public string general { get; set; }
@@ -43,6 +46,7 @@ namespace HeroscapeDataInputter
 
             public void PrintCard()
             {
+                //Print a unit's data to the console for debugging
                 Console.WriteLine($"Name: {name}");
                 Console.WriteLine($"Life: {life}");
                 Console.WriteLine($"Move: {move}");
@@ -69,9 +73,11 @@ namespace HeroscapeDataInputter
         }
         public class Ability
         {
+            //Name and description for an ability
             public string name { get; set; }
             public string description { get; set; }
         }
+        //Set global data
         public List<Set> sets;
         public List<Card> cards;
         public string[] Generals = { "Jandar", "Ullar", "Einar", "Vydar", "Utgar", "Aquilla", "Valkrill", "Marvel", "Revna"};
@@ -103,6 +109,7 @@ namespace HeroscapeDataInputter
         }
         public void CreateNewCard()
         {
+            //When making a new card, set default data
             Card NewCard = new Card();
 
             NewCard.name = "New Card";
@@ -130,23 +137,27 @@ namespace HeroscapeDataInputter
         }
         public void SaveFigures()
         {
+            //Save all the figure data to the file
             string text = JsonSerializer.Serialize(cards);
             File.WriteAllText(Root + "/gamedata/data_figures.json", text);
         }
 
         private void button_save_click(object sender, EventArgs e)
         {
+            //All functions that trigger when the save button in pressed
             SaveFigures();
         }
 
         private void button_newcard_click(object sender, EventArgs e)
         {
+            //All functions that trigger when the new card button in pressed
             CreateNewCard();
 
             UpdateListBox();
         }
         private void UpdateListBox()
         {
+            //Update the items in the list box
             listbox_cards.Items.Clear();
 
             foreach (Card card in cards)
@@ -156,10 +167,12 @@ namespace HeroscapeDataInputter
         }
         private void button_click_load(object sender, EventArgs e)
         {
+            //All functions that trigger when the new card button in pressed
             LoadCard(GetCard(listbox_cards.Text));
         }
         private Card GetCard(string n)
         {
+            //Find card data based off of the name
             foreach(Card card in cards) 
             { 
             if (card.name == n) return card;
@@ -169,6 +182,7 @@ namespace HeroscapeDataInputter
         }
         public void LoadCard(Card card)
         {
+            //Load the card's data into the input boxes
             CurrentCard = card;
 
             Console.WriteLine("-> Load Card Function ->");
@@ -204,6 +218,7 @@ namespace HeroscapeDataInputter
         }
         private void SaveCard()
         {
+            //Saves the information in the input boxes
             bool cardExists = false;
             for (int i = 0; i < cards.Count; i++)
             {
@@ -214,8 +229,11 @@ namespace HeroscapeDataInputter
                         cardExists = true;
                     }
                 }
-                
             }
+            Debug.Assert(textBox_name.Text != "");
+            Debug.Assert(textBox_class !=  null);
+            Debug.Assert(textBox_personality.Text != "");
+            Debug.Assert(textBox_race.Text != "");
 
             CurrentCard.name = textBox_name.Text;
             CurrentCard.general = comboBox_generals.Text;
@@ -239,6 +257,7 @@ namespace HeroscapeDataInputter
 
             if (!cardExists)
             {
+                //Add a new card if one doesn't already exist
                 cards.Add(CurrentCard);
             }
          
@@ -246,6 +265,7 @@ namespace HeroscapeDataInputter
         }
         public void MakeAbilityCards()
         {
+            //Create the interactable ability card objects for each ability
             panel_ability_cards.Controls.Clear();
 
             for (int a = 0; a < CurrentCard.abilities.Count; a++)
@@ -266,10 +286,12 @@ namespace HeroscapeDataInputter
         }
         private void button_savecard_click(object sender, EventArgs e)
         {
+            //All functions that trigger when pressing the save button
             SaveCard();
         }
         private void button_ab_add(object sender, EventArgs e)
         {
+            //Add a new ability and ability card to the figure data
             Console.WriteLine("~~~ Add ability button pushed ~~~");
             CurrentCard.PrintAbilities();
 
@@ -286,6 +308,7 @@ namespace HeroscapeDataInputter
 
         private void comboBox_wave_changed(object sender, EventArgs e)
         {
+            //Update the possible sets based on the wave that was selected
             foreach(Set set in sets)
             {
                 if (set.name == comboBox_wave.Text)

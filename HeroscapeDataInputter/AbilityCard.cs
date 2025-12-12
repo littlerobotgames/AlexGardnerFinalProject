@@ -26,6 +26,7 @@ namespace HeroscapeDataInputter
         }
         private void button_x_clicked(object sender, EventArgs e)
         {
+            //Delete this ability card
             Console.WriteLine("~~~ Remove ability button pushed ~~~");
             Master.CurrentCard.PrintAbilities();
 
@@ -41,10 +42,12 @@ namespace HeroscapeDataInputter
         }
         private void textBox_ab_name_changed(object sender, EventArgs e)
         {
+            //Change the ability name
             Master.CurrentCard.abilities[index].name = textBox_name.Text;
         }
         private void textBox_ab_desc_changed(object sender, EventArgs e)
         {
+            //Change the ability description
             Master.CurrentCard.abilities[index].description = textBox_description.Text;
         }
     }

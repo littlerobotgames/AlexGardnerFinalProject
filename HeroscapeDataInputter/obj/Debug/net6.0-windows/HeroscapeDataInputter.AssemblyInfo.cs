@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HeroscapeDataInputter")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3a9d27e3229518435f3f710e752f8a9ab1feb471")]
 [assembly: System.Reflection.AssemblyProductAttribute("HeroscapeDataInputter")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HeroscapeDataInputter")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
